@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нотатки → картки</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#677084; --accent:#2f6fde; --err:#c0392b; --ok:#1e8e3e; --border:#dde1e8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171c; --card:#1d2128; --text:#e6e9ef; --muted:#9aa3b2; --accent:#6b9cff; --err:#ff7b6b; --ok:#5fd18a; --border:#2c323c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  textarea { width:100%; min-height: 200px; resize: vertical; font: inherit; padding: 10px; border-radius: 8px; border:1px solid var(--border); background: var(--bg); color: var(--text); }
+  .row { display:flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 12px; }
+  label { display:flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; }
+  input, select { font: inherit; padding: 6px 8px; border-radius: 6px; border:1px solid var(--border); background: var(--bg); color: var(--text); }
+  input[type=number] { width: 90px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  #status { min-height: 22px; font-size: 14px; }
+  #status.err { color: var(--err); } #status.ok { color: var(--ok); }
+  #stream { white-space: pre-wrap; font: 12px/1.4 ui-monospace, monospace; color: var(--muted); max-height: 160px; overflow:auto; margin-top: 8px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .fc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; min-height: 120px; }
+  .fc .q { font-weight: 600; }
+  .fc .a { margin-top: 8px; color: var(--muted); display: none; }
+  .fc.open .a { display: block; }
+  .fc .tag { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+  .spinner { display:inline-block; width:12px; height:12px; border:2px solid var(--muted); border-top-color: transparent; border-radius:50%; animation: spin .8s linear infinite; vertical-align: -1px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Нотатки з пари → картки для повторення</h1>
+  <p class="sub">Локальна модель через OpenAI-сумісний API (Ollama). Вставте конспект, отримайте картки «питання → відповідь» і експортуйте їх в Anki (CSV).</p>
+
+  <div class="panel">
+    <textarea id="notes" placeholder="Вставте сюди конспект лекції (до ~6000 символів)…"></textarea>
+    <div class="row">
+      <label>Кількість карток <input id="count" type="number" min="3" max="20" value="8"></label>
+      <label>Мова карток
+        <select id="lang"><option value="українська">українська</option><option value="англійська">англійська</option></select>
+      </label>
+      <button id="go">Згенерувати картки</button>
+      <button id="stop" class="secondary" disabled>Зупинити</button>
+      <button id="export" class="secondary" disabled>Експорт CSV (Anki)</button>
+    </div>
+    <details style="margin-top:12px">
+      <summary>Налаштування сервера й моделі</summary>
+      <div class="row">
+        <label>Base URL <input id="baseUrl" size="32"></label>
+        <label>Модель <input id="model" size="18"></label>
+        <label>Reasoning <select id="reasoning"><option value="none">вимкнено</option><option value="">за замовчуванням моделі</option></select></label>
+        <label>Таймаут, с <input id="timeout" type="number" min="10" max="600" value="120"></label>
+      </div>
+    </details>
+  </div>
+
+  <div class="panel">
+    <div id="status">Готово до роботи.</div>
+    <div id="stream"></div>
+  </div>
+
+  <div id="cards" class="cards"></div>
+</main>
+<script src="cards-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
