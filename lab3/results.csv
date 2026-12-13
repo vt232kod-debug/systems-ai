@@ -1,0 +1,26 @@
+section,experiment,model,settings,n_params,best_iter,iters_done,val_loss,val_bits_per_char,train_minutes,accuracy,f1_macro,latency_ms,notes
+3_minigpt,minigpt_v1,MiniGPT,"vocab=16000, ctx=64, embed=128, heads=4, layers=4, iters=3000",4912000.0,2999.0,3000.0,5.2553,1.9522,2.5,,,,v1_base_vocab16k_ctx64_L4_E128
+3_minigpt,minigpt_v2,MiniGPT,"vocab=16000, ctx=64, embed=192, heads=6, layers=6, iters=3000",8838400.0,2999.0,3000.0,4.8793,1.8125,4.9,,,,v2_deeper_L6_E192_H6
+3_minigpt,minigpt_v3,MiniGPT,"vocab=16000, ctx=128, embed=128, heads=4, layers=4, iters=3000",4920192.0,2800.0,3000.0,5.0937,1.8922,3.8,,,,v3_context128
+3_minigpt,minigpt_v4,MiniGPT,"vocab=4000, ctx=64, embed=128, heads=4, layers=4, iters=3000",1828000.0,2999.0,3000.0,4.3817,2.1394,2.2,,,,v4_vocab4k
+5_sentiment,xlmr_twitter,cardiffnlp/twitter-xlm-roberta-base-sentiment,argmax (default),278045955.0,,,,,,0.7,0.796,12.3,
+5_sentiment,tabularis,tabularisai/multilingual-sentiment-analysis,argmax (default),135328517.0,,,,,,0.75,0.804,6.9,
+5_sentiment,lxyuan,lxyuan/distilbert-base-multilingual-cased-sentiments-student,argmax (default),135326979.0,,,,,,0.65,0.676,5.3,
+5_sentiment,mdeberta_zs,MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7,argmax (default),278811651.0,,,,,,0.7,0.796,82.7,
+5_sentiment,xlmr_twitter,cardiffnlp/twitter-xlm-roberta-base-sentiment,"binary, поріг 0.5",,,,,,,0.9,0.899,,
+5_sentiment,xlmr_twitter,cardiffnlp/twitter-xlm-roberta-base-sentiment,neutral_as_negative,,,,,,,0.85,0.85,,
+5_sentiment,xlmr_twitter,cardiffnlp/twitter-xlm-roberta-base-sentiment,"binary, поріг 0.3",,,,,,,0.85,0.847,,
+5_sentiment,xlmr_twitter,cardiffnlp/twitter-xlm-roberta-base-sentiment,"binary, поріг 0.7",,,,,,,0.9,0.9,,
+5_sentiment,tabularis,tabularisai/multilingual-sentiment-analysis,"binary, поріг 0.5",,,,,,,0.9,0.899,,
+5_sentiment,tabularis,tabularisai/multilingual-sentiment-analysis,neutral_as_negative,,,,,,,0.8,0.792,,
+5_sentiment,tabularis,tabularisai/multilingual-sentiment-analysis,"binary, поріг 0.3",,,,,,,0.8,0.8,,
+5_sentiment,tabularis,tabularisai/multilingual-sentiment-analysis,"binary, поріг 0.7",,,,,,,0.75,0.733,,
+5_sentiment,lxyuan,lxyuan/distilbert-base-multilingual-cased-sentiments-student,"binary, поріг 0.5",,,,,,,0.7,0.688,,
+5_sentiment,lxyuan,lxyuan/distilbert-base-multilingual-cased-sentiments-student,neutral_as_negative,,,,,,,0.7,0.688,,
+5_sentiment,lxyuan,lxyuan/distilbert-base-multilingual-cased-sentiments-student,"binary, поріг 0.3",,,,,,,0.75,0.749,,
+5_sentiment,lxyuan,lxyuan/distilbert-base-multilingual-cased-sentiments-student,"binary, поріг 0.7",,,,,,,0.55,0.487,,
+5_sentiment,mdeberta_zs,MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7,"binary, поріг 0.5",,,,,,,0.9,0.899,,
+5_sentiment,mdeberta_zs,MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7,neutral_as_negative,,,,,,,0.85,0.85,,
+5_sentiment,mdeberta_zs,MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7,"binary, поріг 0.3",,,,,,,0.85,0.847,,
+5_sentiment,mdeberta_zs,MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7,"binary, поріг 0.7",,,,,,,0.95,0.95,,
+5_sentiment,tabularis,tabularisai/multilingual-sentiment-analysis,prefix + binary 0.5,,,,,,,0.9,0.899,7.5,
